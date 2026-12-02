@@ -4,7 +4,6 @@
 #include "can_converter_dfu.h"
 #include <hydrogreen/peripherals/status_led.h>
 #include <hydrogreen/can/candef.h>
-#include <hydrogreen/can/can_ids.h>
 
 #include <zephyr/logging/log.h>
 
@@ -382,7 +381,7 @@ void ccu_can_test_send_all(void) {
 }
 
 void ccu_can_init(void) {
-    can_init(can.device, HYDROGREEN_CAN_BAUD_RATE);
+    can_init(can.device, 500000);
     gpio_init(&can.rx_led, GPIO_OUTPUT_INACTIVE);
     gpio_init(&can.tx_led, GPIO_OUTPUT_INACTIVE);
     k_work_init_delayable(&tx_led_off_work, tx_led_off_handler);
