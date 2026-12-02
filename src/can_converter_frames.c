@@ -131,10 +131,10 @@ void send_mcu_analog_powertrain(const MasterMeasurements *m) {
     struct candef_mcu_analog_powertrain_t frame = {
         .supercapacitor_voltage =
             candef_mcu_analog_powertrain_supercapacitor_voltage_encode(
-                (double)m->supercapacitor_voltage),
+                CLAMP((double)m->supercapacitor_voltage, 0.0, 60.0)),
         .supercapacitor_current =
             candef_mcu_analog_powertrain_supercapacitor_current_encode(
-                (double)m->supercapacitor_current),
+                CLAMP((double)m->supercapacitor_current, -120.0, 120.0)),
         .motor_controller_supply_current =
             candef_mcu_analog_powertrain_motor_controller_supply_current_encode(
                 (double)m->motor_controller_supply_current),
@@ -154,7 +154,7 @@ void send_mcu_analog_fuel_cell(const MasterMeasurements *m) {
                 current < 0.0 ? -current : current),
         .fuel_cell_output_voltage =
             candef_mcu_analog_fuel_cell_fuel_cell_output_voltage_encode(
-                (double)m->fuel_cell_output_voltage),
+                CLAMP((double)m->fuel_cell_output_voltage, 0.0, 60.0)),
         .hydrogen_high_pressure =
             candef_mcu_analog_fuel_cell_hydrogen_high_pressure_encode(
                 (double)m->hydrogen_high_pressure),
@@ -169,7 +169,7 @@ void send_mcu_analog_fuel_cell(const MasterMeasurements *m) {
         struct candef_mcu_fuel_cell_currents_t currents = {
             .fuel_cell_stack_output_current =
                 candef_mcu_fuel_cell_currents_fuel_cell_stack_output_current_encode(
-                    CLAMP((double)m->fuel_cell_stack_output_current, -327.68, 327.67)),
+                    CLAMP((double)m->fuel_cell_stack_output_current, -16.384, 16.3835)),
             .fuel_cell_output_current =
                 candef_mcu_fuel_cell_currents_fuel_cell_output_current_encode(
                     CLAMP((double)m->fuel_cell_output_current, -327.68, 327.67)),
